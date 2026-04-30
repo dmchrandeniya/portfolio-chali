@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Oshan — Portfolio
 
-## Getting Started
+A minimal, editorial-style portfolio built with Next.js 16, React 19, and Tailwind CSS v4.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16.2.4** with App Router
+- **React 19.2.4**
+- **TypeScript** (strict)
+- **Tailwind CSS v4** with `@theme` tokens
+- **Framer Motion** for subtle scroll-reveal animations
+- **next-themes** for light/dark toggle
+- **lucide-react** for icons
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install   # or npm install / yarn
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  layout.tsx              Root layout (theme + nav + footer)
+  page.tsx                Homepage composing all sections
+  globals.css             Tailwind v4 theme tokens + base styles
+  work/[slug]/page.tsx    Dynamic case study pages
 
-## Learn More
+components/
+  nav.tsx                 Sticky top navigation
+  footer.tsx              Footer with social links
+  theme-provider.tsx      next-themes wrapper
+  sections/
+    hero.tsx              Hero with tagline + status pill
+    about.tsx             Bio + highlight stats
+    work.tsx              Project list (Stripe/Linear style)
+    skills.tsx            Capability groups with tag pills
+    experience.tsx        Timeline of roles
+    contact.tsx           Form + email + socials
+  ui/
+    reveal.tsx            Framer Motion scroll-reveal wrapper
+    section-header.tsx    Reusable section header
+    theme-toggle.tsx      Light/dark mode toggle
 
-To learn more about Next.js, take a look at the following resources:
+lib/
+  content.ts              All copy: bio, projects, experience, skills
+  utils.ts                cn() class merge helper
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Customizing your content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All site content lives in **`lib/content.ts`** — bio, projects, experience, skills, and social links.
+Edit that one file to change everything visible on the site.
 
-## Deploy on Vercel
+To add a project, append to the `projects` array. The case study page is generated automatically
+via the dynamic route at `app/work/[slug]/page.tsx`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Theming
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Colors are defined as oklch CSS variables in `app/globals.css` under the `@theme` block (light)
+and `.dark` block (dark). Adjust the accent hue by changing `--color-accent`.
+
+## Deploying
+
+Deploys cleanly to Vercel — push to GitHub, import the repo, done.
+
+```bash
+pnpm build
+```

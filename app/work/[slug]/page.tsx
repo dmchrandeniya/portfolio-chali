@@ -1,14 +1,18 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { projects } from "@/lib/content";
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { Reveal } from '@/components/ui/reveal';
+import { projects } from '@/lib/content';
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
@@ -18,7 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
@@ -46,7 +54,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <span className="font-mono text-xs text-[var(--color-fg-subtle)]">
                 {project.index}
               </span>
-              <span className="font-mono text-xs text-[var(--color-fg-subtle)]">·</span>
+              <span className="font-mono text-xs text-[var(--color-fg-subtle)]">
+                ·
+              </span>
               <span className="font-mono text-xs text-[var(--color-fg-subtle)]">
                 {project.year}
               </span>
@@ -69,11 +79,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <dl className="mt-12 grid gap-8 border-t border-[var(--color-border)] pt-8 sm:grid-cols-3">
               <div>
                 <dt className="text-mono">Role</dt>
-                <dd className="mt-1.5 text-sm text-[var(--color-fg)]">{project.role}</dd>
+                <dd className="mt-1.5 text-sm text-[var(--color-fg)]">
+                  {project.role}
+                </dd>
               </div>
               <div>
                 <dt className="text-mono">Year</dt>
-                <dd className="mt-1.5 text-sm text-[var(--color-fg)]">{project.year}</dd>
+                <dd className="mt-1.5 text-sm text-[var(--color-fg)]">
+                  {project.year}
+                </dd>
               </div>
               <div>
                 <dt className="text-mono">Stack</dt>
@@ -112,9 +126,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <h2 className="text-mono">Approach</h2>
               <ol className="mt-6 space-y-6">
                 {project.approach.map((step, i) => (
-                  <li key={i} className="grid grid-cols-[40px_1fr] gap-4 border-t border-[var(--color-border)] pt-6">
+                  <li
+                    key={i}
+                    className="grid grid-cols-[40px_1fr] gap-4 border-t border-[var(--color-border)] pt-6"
+                  >
                     <span className="font-mono text-xs text-[var(--color-fg-subtle)]">
-                      {String(i + 1).padStart(2, "0")}
+                      {String(i + 1).padStart(2, '0')}
                     </span>
                     <p className="text-[15px] leading-relaxed text-[var(--color-fg-muted)]">
                       {step}
@@ -150,7 +167,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <h2 className="text-mono">Technical highlights</h2>
               <ul className="mt-6 space-y-3">
                 {project.highlights.map((h, i) => (
-                  <li key={i} className="flex gap-3 text-[15px] text-[var(--color-fg-muted)]">
+                  <li
+                    key={i}
+                    className="flex gap-3 text-[15px] text-[var(--color-fg-muted)]"
+                  >
                     <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-fg-subtle)]" />
                     {h}
                   </li>

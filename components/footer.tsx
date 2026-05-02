@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { Github, Linkedin, Twitter } from "lucide-react";
-import { site } from "@/lib/content";
+import Link from 'next/link';
+import { Github, Linkedin } from 'lucide-react';
+import { site } from '@/lib/content';
 
 export function Footer() {
   return (
@@ -30,13 +30,6 @@ export function Footer() {
               className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-fg)]"
             >
               <Linkedin className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href={site.social.twitter}
-              aria-label="Twitter"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-fg)]"
-            >
-              <Twitter className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>

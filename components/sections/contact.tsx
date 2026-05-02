@@ -1,26 +1,36 @@
-"use client";
+'use client';
 
-import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeader } from "@/components/ui/section-header";
-import { site } from "@/lib/content";
+import { useState, type FormEvent } from 'react';
+import { ArrowUpRight, Check } from 'lucide-react';
+import { Reveal } from '@/components/ui/reveal';
+import { SectionHeader } from '@/components/ui/section-header';
+import { site } from '@/lib/content';
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const name = formData.get("name") as string;
-    const email = formData.get("email") as string;
-    const message = formData.get("message") as string;
+    const payload = {
+      name: formData.get('name') as string,
+      email: formData.get('email') as string,
+      message: formData.get('message') as string,
+    };
 
-    // Mailto fallback — replace with API route or Resend integration later
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) throw new Error('Send failed');
+      setSubmitted(true);
+    } catch (err) {
+      console.error(err);
+      // show toast/error state
+    }
   };
 
   return (
@@ -50,25 +60,28 @@ export function Contact() {
 
               <div>
                 <p className="text-mono">Response time</p>
-                <p className="mt-2 text-sm text-[var(--color-fg-muted)]">Usually within 24 hours.</p>
+                <p className="mt-2 text-sm text-[var(--color-fg-muted)]">
+                  Usually within 24 hours.
+                </p>
               </div>
 
               <div>
                 <p className="text-mono">Elsewhere</p>
                 <ul className="mt-2 space-y-1.5">
                   <li>
-                    <a href={site.social.github} className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]">
+                    <a
+                      href={site.social.github}
+                      className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
+                    >
                       GitHub →
                     </a>
                   </li>
                   <li>
-                    <a href={site.social.linkedin} className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]">
+                    <a
+                      href={site.social.linkedin}
+                      className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
+                    >
                       LinkedIn →
-                    </a>
-                  </li>
-                  <li>
-                    <a href={site.social.twitter} className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]">
-                      Twitter →
                     </a>
                   </li>
                 </ul>
@@ -77,7 +90,10 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-6">
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-6"
+            >
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="text-mono">Name</span>

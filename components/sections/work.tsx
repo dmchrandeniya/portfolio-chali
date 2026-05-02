@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeader } from "@/components/ui/section-header";
-import { projects } from "@/lib/content";
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Reveal } from '@/components/ui/reveal';
+import { SectionHeader } from '@/components/ui/section-header';
+import { projects } from '@/lib/content';
 
 export function Work() {
   return (

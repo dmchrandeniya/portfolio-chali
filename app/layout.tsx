@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
-import { site } from "@/lib/content";
+import type { Metadata } from 'next';
+import './globals.css';
+import { ThemeProvider } from '@/components/theme-provider';
+import { Nav } from '@/components/nav';
+import { Footer } from '@/components/footer';
+import { site } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: `${site.fullName} — ${site.role}`,
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.fullName} — ${site.role}`,
     description: site.tagline,
-    type: "website",
+    type: 'website',
   },
 };
 

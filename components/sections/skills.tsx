@@ -1,6 +1,6 @@
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeader } from "@/components/ui/section-header";
-import { skills } from "@/lib/content";
+import { Reveal } from '@/components/ui/reveal';
+import { SectionHeader } from '@/components/ui/section-header';
+import { skills } from '@/lib/content';
 
 export function Skills() {
   return (
@@ -18,7 +18,9 @@ export function Skills() {
           {skills.map((group, i) => (
             <Reveal key={group.title} delay={i * 0.05}>
               <div className="h-full bg-[var(--color-bg)] p-6">
-                <h3 className="text-sm font-medium text-[var(--color-fg)]">{group.title}</h3>
+                <h3 className="text-sm font-medium text-[var(--color-fg)]">
+                  {group.title}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--color-fg-muted)]">
                   {group.description}
                 </p>

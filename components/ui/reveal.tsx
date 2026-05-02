@@ -1,16 +1,21 @@
-"use client";
+'use client';
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion, useReducedMotion } from 'framer-motion';
+import type { ReactNode } from 'react';
 
 type RevealProps = {
   children: ReactNode;
   delay?: number;
   className?: string;
-  as?: "div" | "section" | "article" | "header" | "li";
+  as?: 'div' | 'section' | 'article' | 'header' | 'li';
 };
 
-export function Reveal({ children, delay = 0, className, as = "div" }: RevealProps) {
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+  as = 'div',
+}: RevealProps) {
   const reduceMotion = useReducedMotion();
   const MotionTag = motion[as];
 
@@ -24,7 +29,7 @@ export function Reveal({ children, delay = 0, className, as = "div" }: RevealPro
       className={className}
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: '-80px' }}
       transition={{
         duration: 0.6,
         delay,

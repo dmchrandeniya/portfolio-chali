@@ -1,6 +1,6 @@
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeader } from "@/components/ui/section-header";
-import { about } from "@/lib/content";
+import { Reveal } from '@/components/ui/reveal';
+import { SectionHeader } from '@/components/ui/section-header';
+import { about } from '@/lib/content';
 
 export function About() {
   return (
@@ -14,7 +14,10 @@ export function About() {
           <Reveal>
             <div className="space-y-5">
               {about.paragraphs.map((p, i) => (
-                <p key={i} className="text-[15px] leading-relaxed text-[var(--color-fg-muted)]">
+                <p
+                  key={i}
+                  className="text-[15px] leading-relaxed text-[var(--color-fg-muted)]"
+                >
                   {p}
                 </p>
               ))}
@@ -26,7 +29,9 @@ export function About() {
               {about.highlights.map((h) => (
                 <div key={h.label} className="bg-[var(--color-bg-subtle)] p-4">
                   <dt className="text-mono">{h.label}</dt>
-                  <dd className="text-serif mt-1.5 text-2xl text-[var(--color-fg)]">{h.value}</dd>
+                  <dd className="text-serif mt-1.5 text-2xl text-[var(--color-fg)]">
+                    {h.value}
+                  </dd>
                 </div>
               ))}
             </dl>

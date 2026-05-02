@@ -1,7 +1,7 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { site } from "@/lib/content";
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { Reveal } from '@/components/ui/reveal';
+import { site } from '@/lib/content';
 
 export function Hero() {
   return (
@@ -13,14 +13,17 @@ export function Hero() {
 
         <Reveal delay={0.05}>
           <h1 className="text-serif mt-6 max-w-3xl text-4xl leading-[1.05] sm:text-6xl">
-            Frontend Developer crafting{" "}
-            <em className="text-[var(--color-fg-muted)]">clean, usable</em> interfaces for real-world systems.
+            Frontend Developer crafting{' '}
+            <em className="text-[var(--color-fg-muted)]">clean, usable</em>{' '}
+            interfaces for real-world systems.
           </h1>
         </Reveal>
 
         <Reveal delay={0.1}>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-[var(--color-fg-muted)]">
-            I build production-grade web applications with React, TypeScript, and Next.js — focused on the small details that make products feel inevitable.
+            I build production-grade web applications with React, TypeScript,
+            and Next.js — focused on the small details that make products feel
+            inevitable.
           </p>
         </Reveal>
 
@@ -55,19 +58,27 @@ export function Hero() {
           <dl className="mt-16 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[var(--color-border)] pt-8 sm:grid-cols-4">
             <div>
               <dt className="text-mono">Based in</dt>
-              <dd className="mt-1.5 text-sm text-[var(--color-fg)]">{site.location}</dd>
+              <dd className="mt-1.5 text-sm text-[var(--color-fg)]">
+                {site.location}
+              </dd>
             </div>
             <div>
               <dt className="text-mono">Stack</dt>
-              <dd className="mt-1.5 text-sm text-[var(--color-fg)]">React · TS · Next.js</dd>
+              <dd className="mt-1.5 text-sm text-[var(--color-fg)]">
+                React, TypeScript, Next.js
+              </dd>
             </div>
             <div>
               <dt className="text-mono">Focus</dt>
-              <dd className="mt-1.5 text-sm text-[var(--color-fg)]">Design-engineering</dd>
+              <dd className="mt-1.5 text-sm text-[var(--color-fg)]">
+                Design-engineering
+              </dd>
             </div>
             <div>
               <dt className="text-mono">Email</dt>
-              <dd className="mt-1.5 text-sm text-[var(--color-fg)]">{site.email}</dd>
+              <dd className="mt-1.5 text-sm text-[var(--color-fg)]">
+                {site.email}
+              </dd>
             </div>
           </dl>
         </Reveal>
